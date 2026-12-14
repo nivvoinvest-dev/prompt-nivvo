@@ -220,7 +220,8 @@ useEffect(() => {
   }
 
   const filteredPrompts = prompts.filter((prompt) => {
-  const text = (
+  
+const searchableText = (
   prompt.title +
   " " +
   prompt.description +
@@ -231,10 +232,27 @@ useEffect(() => {
   " " +
   prompt.ai +
   " " +
-  prompt.prompt
-).toLowerCase();
+  prompt.content
+)
+  .normalize("NFD")
+  .replace(/[\u0300-\u036f]/g, "")
+  .toLowerCase();
 
-const matchesSearch = text.includes(search.toLowerCase());
+const searchTerms = search
+  .normalize("NFD")
+  .replace(/[\u0300-\u036f]/g, "")
+  .toLowerCase()
+  .trim()
+  .split(/\s+/)
+  .filter(Boolean);
+
+const matchesSearch = searchTerms.some((term) =>
+  searchableText.includes(term)
+);
+console.log("BUSCA:", search);
+console.log("TERMOS:", searchTerms);
+console.log("TEXTO:", searchableText);
+console.log("RESULTADO:", matchesSearch);
 
 
     const matchesFilter =
