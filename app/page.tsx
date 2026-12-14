@@ -1936,27 +1936,45 @@ function toggleFavorite(promptId: number) {
 
       <div className="flex flex-wrap gap-2.5">
 
-      {[
-  "POV",
-  "UGC",
-  "MIRROR SELF",
-  "CABIDE",
-  "OUTROS",
-].map((category) => (
-          <button
-            key={category}
-            onClick={() => setSelectedCategory(category)}
-            className={`rounded-xl border px-4 py-2.5 text-xs font-medium transition-all duration-300 ${
-              selectedCategory === category
-                ? "border-blue-500/60 bg-blue-500/15 text-blue-400 shadow-lg shadow-blue-500/20"
-                : "border-white/10 bg-white/[0.02] text-gray-400 hover:-translate-y-0.5 hover:border-blue-500/40 hover:bg-blue-500/10 hover:text-blue-400 hover:shadow-md hover:shadow-blue-500/5"
-            }`}
-          >
-            {category}
-          </button>
-        ))}
+  {categoryOptions.map((category) => {
+    const categoryCount =
+      category === "Todas"
+        ? prompts.length
+        : prompts.filter(
+            (prompt) => prompt.category === category
+          ).length;
 
-      </div>
+    const selecionada = selectedCategory === category;
+
+    return (
+      <button
+        key={category}
+        onClick={() => setSelectedCategory(category)}
+        aria-pressed={selecionada}
+        className={`flex items-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-medium transition-all duration-300 ${
+          selecionada
+            ? "border-blue-500/60 bg-blue-500/15 text-blue-400 shadow-lg shadow-blue-500/20"
+            : "border-white/10 bg-white/[0.02] text-gray-400 hover:-translate-y-0.5 hover:border-blue-500/40 hover:bg-blue-500/10 hover:text-blue-400"
+        }`}
+      >
+        <span>
+          {category === "Todas" ? "Todas as categorias" : category}
+        </span>
+
+        <span
+          className={`rounded-lg px-2 py-1 text-[10px] font-semibold ${
+            selecionada
+              ? "bg-blue-500/20 text-blue-300"
+              : "bg-white/5 text-gray-500"
+          }`}
+        >
+          {categoryCount}
+        </span>
+      </button>
+    );
+  })}
+
+</div>
 <button
   onClick={() => {
     setSearch("");
