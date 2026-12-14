@@ -246,9 +246,9 @@ const searchTerms = search
   .split(/\s+/)
   .filter(Boolean);
 
-const matchesSearch = searchTerms.some((term) =>
-  searchableText.includes(term)
-);
+const matchesSearch =
+  searchTerms.length === 0 ||
+  searchTerms.some((term) => searchableText.includes(term));
 console.log("BUSCA:", search);
 console.log("TERMOS:", searchTerms);
 console.log("TEXTO:", searchableText);
