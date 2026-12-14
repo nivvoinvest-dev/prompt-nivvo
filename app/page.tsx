@@ -465,45 +465,6 @@ function toggleFavorite(promptId: number) {
 
 
 
-  {/* MEUS PROMPTS */}
-
-  <button className="mb-2 flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm text-gray-500 transition-all duration-200 hover:bg-white/5 hover:text-white">
-    <span className="text-base">▣</span>
-    Meus Prompts
-  </button>
-
-
-  {/* COLEÇÕES */}
-
-<button className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm text-gray-500 transition-all duration-200 hover:bg-white/5 hover:text-white">
-  <span className="text-base">□</span>
-  Coleções
-</button>
-
-
-{/* SEPARADOR */}
-
-<div className="my-5 border-t border-white/10" />
-
-
-{/* Hub Boss IA´s Ilimitadas */}
-
-<button
-  onClick={() => {
-  setActivePage("hub-boss");
-
-  setTimeout(() => {
-    document.getElementById("hub-boss")?.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
-    });
-  }, 100);
-}}
-  className="flex w-full items-center gap-3 rounded-xl border border-blue-500/20 bg-blue-500/10 px-4 py-3 text-sm font-medium text-blue-400 transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-500/50 hover:bg-blue-500/20 hover:shadow-lg hover:shadow-blue-500/10"
->
-  <span className="text-base">🔥</span>
-  Hub Boss IA´s Ilimitadas
-</button>
 
 
 </nav>
@@ -2264,25 +2225,6 @@ setTimeout(() => {
 
 
 
-  {/* HUB BOSS */}
-  <button
-    onClick={() => {
-      setActivePage("hub-boss");
-      setShowFavorites(false);
-
-
-      setTimeout(() => {
-  document.getElementById("recentes")?.scrollIntoView({
-    behavior: "smooth",
-    block: "start",
-  });
-}, 100);
-    }}
-    className="flex flex-col items-center gap-1 px-3 py-1 text-[10px] text-blue-400 transition hover:text-blue-300"
-  >
-    <span className="text-xl">🔥</span>
-    Hub Boss
-  </button>
 
 
 </nav>
