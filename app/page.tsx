@@ -313,14 +313,14 @@ function toggleFavorite(promptId: number) {
 
 
   return (
-  <main className="min-h-screen bg-[radial-gradient(circle_at_top,rgba(37,99,235,0.10),transparent_35%),#07090d] text-white">
+  <main className="min-h-screen bg-[radial-gradient(circle_at_top,rgba(22,119,255,0.34),transparent_38%),radial-gradient(circle_at_85%_18%,rgba(0,200,255,0.13),transparent_28%),#070B1F] text-white">
 
 <a
   href="https://wa.me/5582982150465?text=Ol%C3%A1!%20Preciso%20de%20ajuda%20com%20a%20Knights%20Lab."
   target="_blank"
   rel="noopener noreferrer"
   aria-label="Falar com o suporte pelo WhatsApp"
-  className="fixed bottom-24 right-6 z-[100] flex h-16 w-16 items-center justify-center overflow-hidden rounded-full border border-white/10 bg-[#0d1016] shadow-2xl shadow-black/40 transition-all duration-300 hover:-translate-y-1 hover:scale-105 hover:border-green-500/50 hover:shadow-green-500/20"
+  className="fixed bottom-24 right-6 z-[100] flex h-16 w-16 items-center justify-center overflow-hidden rounded-full border border-white/10 bg-[#0d1016] shadow-2xl shadow-black/40 transition-all duration-300 hover:-translate-y-1 hover:scale-105 hover:border-sky-400/50 hover:shadow-sky-400/35"
 >
   <img
     src="/logo.jpeg"
@@ -336,9 +336,9 @@ function toggleFavorite(promptId: number) {
 
     {/* SIDEBAR */}
 
-<aside className="sticky top-0 hidden h-screen w-64 shrink-0 border-r border-white/10 bg-[#080a0f] lg:flex lg:flex-col">
+<aside className="sticky top-0 hidden h-screen w-60 shrink-0 border-r border-[#1D4FA8] bg-[#070B1F] lg:flex lg:flex-col">
 
-  <div className="border-b border-white/10 px-6 py-7">
+  <div className="border-b border-[#1D4FA8] px-5 py-6">
 
     <div className="flex items-center gap-3">
 
@@ -353,8 +353,9 @@ function toggleFavorite(promptId: number) {
       <div>
 
         <h1 className="text-sm font-bold tracking-[0.15em] text-white">
-  KNIGHTS LAB
+  KNIGHTS <span className="text-sky-300">LAB</span>
 </h1>
+        <p className="mt-1 text-[9px] font-medium uppercase tracking-[0.18em] text-slate-500">Biblioteca de prompts</p>
 
       </div>
 
@@ -387,7 +388,7 @@ function toggleFavorite(promptId: number) {
 
   className={`mb-2 flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm transition-all duration-200 ${
     !showFavorites
-      ? "bg-blue-500/10 font-medium text-blue-400 shadow-lg shadow-blue-500/5"
+      ? "bg-blue-500/30 font-medium text-sky-300 shadow-lg shadow-sky-400/15"
       : "text-gray-500 hover:bg-white/5 hover:text-white"
   }`}
 >
@@ -427,7 +428,7 @@ function toggleFavorite(promptId: number) {
   }}
   className={`mb-2 flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm transition-all duration-200 ${
     showFavorites
-      ? "bg-blue-500/10 font-medium text-blue-400 shadow-lg shadow-blue-500/5"
+      ? "bg-blue-500/30 font-medium text-sky-300 shadow-lg shadow-sky-400/15"
       : "text-gray-500 hover:bg-white/5 hover:text-white"
   }`}
 >
@@ -455,7 +456,7 @@ function toggleFavorite(promptId: number) {
 
   className={`mb-2 flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm transition-all duration-200 ${
     activePage === "recentes"
-      ? "bg-blue-500/10 font-medium text-blue-400 shadow-lg shadow-blue-500/5"
+      ? "bg-blue-500/30 font-medium text-sky-300 shadow-lg shadow-sky-400/15"
       : "text-gray-500 hover:bg-white/5 hover:text-white"
   }`}
 >
@@ -468,7 +469,6 @@ function toggleFavorite(promptId: number) {
 
 
 </nav>
-
 
 {/* SIDEBAR FOOTER */}
 
@@ -501,27 +501,23 @@ function toggleFavorite(promptId: number) {
 
       {/* TOP BAR */}
 
-<header className="border-b border-white/10 bg-[#07090d]/80 backdrop-blur-xl">
-  <div className="flex items-center justify-between px-6 py-5 lg:px-10">
-
-    {/* ESQUERDA */}
-
-    <div>
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-500">
-        KNIGHTS LAB
-      </p>
-
-      <p className="mt-1 text-sm text-gray-500">
-        Sua biblioteca criativa
-      </p>
+<header className="sticky top-0 z-40 border-b border-[#1D4FA8] bg-[#070B1F]/90 backdrop-blur-xl">
+  <div className="flex items-center gap-4 px-4 py-3 md:px-6 lg:px-8">
+    <div className="min-w-0 flex-1">
+      <div className="flex max-w-2xl items-center rounded-xl border border-[#2456A6] bg-[#102B5C] px-4 transition focus-within:border-cyan-300 focus-within:shadow-lg focus-within:shadow-cyan-400/25">
+        <span className="mr-3 text-slate-500">⌕</span>
+        <input
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          placeholder="Buscar por título, categoria ou conteúdo..."
+          className="w-full bg-transparent py-3 text-sm text-white outline-none placeholder:text-slate-500"
+        />
+        {search && <button onClick={() => setSearch("")} className="ml-2 text-xs text-slate-500 hover:text-white">Limpar</button>}
+      </div>
     </div>
-
-    {/* DIREITA — QUANTIDADE DE PROMPTS */}
-
-    <div className="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2 text-xs font-medium text-gray-400">
+    <div className="hidden rounded-full border border-sky-400/35 bg-blue-500/30 px-3 py-2 text-xs font-medium text-sky-200 sm:block">
       {prompts.length} prompts disponíveis
     </div>
-
   </div>
 </header>
 {/* PÁGINA RECENTES */}
@@ -534,7 +530,7 @@ function toggleFavorite(promptId: number) {
     {/* TÍTULO */}
 
 <div id="recentes" className="mb-10">
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-500">
+      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">
         Sua atividade
       </p>
 
@@ -585,7 +581,7 @@ function toggleFavorite(promptId: number) {
             setActivePage("home");
             setShowFavorites(false);
           }}
-          className="mt-7 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-blue-500"
+          className="mt-7 rounded-xl bg-blue-500 px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-cyan-400"
         >
           Explorar prompts →
         </button>
@@ -621,9 +617,9 @@ function toggleFavorite(promptId: number) {
           return (
   <article
     key={prompt.id}
-    className="group relative overflow-hidden rounded-2xl border border-white/10 bg-transparent shadow-lg shadow-black/20 transition-all duration-300 hover:-translate-y-1.5 hover:border-blue-500/50 hover:shadow-2xl hover:shadow-blue-500/10"
+    className="group relative overflow-hidden rounded-2xl border border-[#2868D7] bg-[#102B5C] shadow-lg shadow-black/20 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-300/80 hover:shadow-2xl hover:shadow-cyan-400/20"
   >
-    <div className="relative aspect-[9/16] w-full overflow-hidden rounded-2xl bg-gradient-to-br from-blue-950/40 via-[#10131a] to-[#07090d]">
+    <div className="relative aspect-[4/5] w-full overflow-hidden bg-gradient-to-br from-blue-900/40 via-[#15346B] to-[#102B5C]">
 
       {prompt.video_url ? (
         <video
@@ -642,8 +638,8 @@ function toggleFavorite(promptId: number) {
           className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"
         />
       ) : (
-        <div className="absolute inset-0 flex h-full w-full items-center justify-center bg-gradient-to-br from-blue-950 via-[#101827] to-black">
-          <span className="text-4xl font-bold text-blue-400">
+        <div className="absolute inset-0 flex h-full w-full items-center justify-center bg-gradient-to-br from-blue-900 via-[#0E1C35] to-black">
+          <span className="text-4xl font-bold text-sky-300">
             {prompt.title.charAt(0).toUpperCase()}
           </span>
         </div>
@@ -651,8 +647,8 @@ function toggleFavorite(promptId: number) {
 
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent" />
 
-      <div className="absolute left-3 top-3 z-20 flex items-center gap-2">
-        <span className="rounded-lg border border-blue-500/20 bg-black/70 px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-blue-400 backdrop-blur">
+      <div className="absolute left-3 top-3 z-20 flex flex-wrap items-center gap-1.5">
+        <span className="rounded-lg border border-sky-400/35 bg-black/70 px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-sky-300 backdrop-blur">
           {prompt.type}
         </span>
 
@@ -676,7 +672,7 @@ function toggleFavorite(promptId: number) {
         {favorites.includes(prompt.id) ? "♥" : "♡"}
       </button>
 
-      <div className="absolute inset-x-0 bottom-0 z-10 p-5 pt-28">
+      <div className="absolute inset-x-0 bottom-0 z-10 p-4 pt-24">
 
         <h4 className="line-clamp-2 text-base font-semibold leading-6 tracking-tight text-white drop-shadow-lg">
           {prompt.title}
@@ -693,7 +689,7 @@ function toggleFavorite(promptId: number) {
             className={`rounded-xl border border-white/10 px-4 py-2.5 text-xs font-semibold text-white shadow-lg backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 ${
               copiedId === prompt.id
                 ? "bg-green-500/75 shadow-green-500/20"
-                : "bg-blue-600/65 shadow-blue-500/20 hover:bg-blue-500/80 hover:shadow-blue-500/30"
+                : "bg-blue-600 shadow-sky-400/35 hover:bg-cyan-300 hover:shadow-sky-400/30"
             }`}
           >
             {copiedId === prompt.id
@@ -722,13 +718,13 @@ function toggleFavorite(promptId: number) {
 
   {/* HERO HUB BOSS */}
 
-  <div className="overflow-hidden rounded-3xl border border-blue-500/20 bg-gradient-to-br from-blue-950/20 via-white/[0.02] to-transparent shadow-2xl shadow-black/30">
+  <div className="overflow-hidden rounded-3xl border border-sky-400/35 bg-gradient-to-br from-blue-900/20 via-white/[0.02] to-transparent shadow-2xl shadow-black/30">
 
     <div className="px-6 py-12 md:px-12 md:py-16">
 
       {/* BADGE */}
 
-      <div className="inline-flex items-center gap-2 rounded-full border border-blue-500/20 bg-blue-500/10 px-4 py-2 text-xs font-semibold text-blue-400">
+      <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/35 bg-blue-500/30 px-4 py-2 text-xs font-semibold text-sky-300">
         🔥 HUB BOSS • IA'S ILIMITADAS
       </div>
 
@@ -738,7 +734,7 @@ function toggleFavorite(promptId: number) {
       <h2 className="mt-7 max-w-5xl text-4xl font-bold leading-tight tracking-tight text-white md:text-6xl lg:text-7xl">
         Suas ferramentas de IA.
 
-        <span className="block text-blue-500">
+        <span className="block text-cyan-300">
           Sempre ao seu alcance.
         </span>
       </h2>
@@ -756,7 +752,7 @@ function toggleFavorite(promptId: number) {
 
       <div className="mt-8 flex flex-wrap gap-3">
 
-        <span className="rounded-xl border border-blue-500/30 bg-blue-500/10 px-4 py-3 text-xs font-semibold text-blue-400">
+        <span className="rounded-xl border border-sky-400/50 bg-blue-500/30 px-4 py-3 text-xs font-semibold text-sky-300">
           📱 Use também pelo celular
         </span>
 
@@ -779,7 +775,7 @@ function toggleFavorite(promptId: number) {
           href="https://pay.ferramentasboss.com.br/87d8dh?utm_source=prompts-nivvo"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-4 text-sm font-semibold text-white shadow-xl shadow-blue-500/20 transition-all duration-300 hover:-translate-y-1 hover:bg-blue-500 hover:shadow-blue-500/30"
+          className="inline-flex items-center gap-2 rounded-xl bg-blue-500 px-6 py-4 text-sm font-semibold text-white shadow-xl shadow-sky-400/35 transition-all duration-300 hover:-translate-y-1 hover:bg-cyan-400 hover:shadow-sky-400/30"
         >
           🔥 Quero participar
           <span>→</span>
@@ -879,7 +875,7 @@ function toggleFavorite(promptId: number) {
     <div className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-2xl shadow-black/20 md:p-10">
 
       <div className="max-w-2xl">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-500">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">
           Ferramentas disponíveis
         </p>
 
@@ -910,7 +906,7 @@ function toggleFavorite(promptId: number) {
         ].map(([icon, name, description]) => (
           <div
             key={name}
-            className="rounded-2xl border border-white/10 bg-[#0d1016] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-blue-500/40 hover:shadow-lg hover:shadow-blue-500/5"
+            className="rounded-2xl border border-white/10 bg-[#0d1016] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-sky-400/40 hover:shadow-lg hover:shadow-sky-400/15"
           >
             <div className="text-2xl">{icon}</div>
 
@@ -926,7 +922,7 @@ function toggleFavorite(promptId: number) {
 
       </div>
 
-      <div className="mt-8 flex flex-col items-start justify-between gap-5 rounded-2xl border border-blue-500/20 bg-blue-500/[0.05] p-6 md:flex-row md:items-center">
+      <div className="mt-8 flex flex-col items-start justify-between gap-5 rounded-2xl border border-sky-400/35 bg-blue-500/[0.12] p-6 md:flex-row md:items-center">
 
         <div>
           <h3 className="font-semibold text-white">
@@ -942,7 +938,7 @@ function toggleFavorite(promptId: number) {
           href="https://pay.ferramentasboss.com.br/87d8dh?utm_source=prompts-nivvo"
           target="_blank"
           rel="noopener noreferrer"
-          className="shrink-0 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-blue-500"
+          className="shrink-0 rounded-xl bg-blue-500 px-5 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-cyan-400"
         >
           🔥 Quero participar →
         </a>
@@ -961,7 +957,7 @@ function toggleFavorite(promptId: number) {
 
     <div className="max-w-2xl">
 
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-500">
+      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">
         Como funciona
       </p>
 
@@ -989,7 +985,7 @@ function toggleFavorite(promptId: number) {
 
       <div className="relative rounded-2xl border border-white/10 bg-[#0d1016] p-6">
 
-        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/10 text-sm font-bold text-blue-400">
+        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/30 text-sm font-bold text-sky-300">
           01
         </div>
 
@@ -1013,7 +1009,7 @@ function toggleFavorite(promptId: number) {
 
       <div className="relative rounded-2xl border border-white/10 bg-[#0d1016] p-6">
 
-        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/10 text-sm font-bold text-blue-400">
+        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/30 text-sm font-bold text-sky-300">
           02
         </div>
 
@@ -1037,7 +1033,7 @@ function toggleFavorite(promptId: number) {
 
       <div className="relative rounded-2xl border border-white/10 bg-[#0d1016] p-6">
 
-        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/10 text-sm font-bold text-blue-400">
+        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/30 text-sm font-bold text-sky-300">
           03
         </div>
 
@@ -1062,7 +1058,7 @@ function toggleFavorite(promptId: number) {
 
     {/* CTA */}
 
-    <div className="mt-10 flex flex-col items-start justify-between gap-5 rounded-2xl border border-blue-500/20 bg-blue-500/[0.05] p-6 md:flex-row md:items-center">
+    <div className="mt-10 flex flex-col items-start justify-between gap-5 rounded-2xl border border-sky-400/35 bg-blue-500/[0.12] p-6 md:flex-row md:items-center">
 
       <div>
 
@@ -1081,7 +1077,7 @@ function toggleFavorite(promptId: number) {
         href="https://pay.ferramentasboss.com.br/87d8dh?utm_source=prompts-nivvo"
         target="_blank"
         rel="noopener noreferrer"
-        className="shrink-0 rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-500/20 transition-all duration-300 hover:-translate-y-1 hover:bg-blue-500"
+        className="shrink-0 rounded-xl bg-blue-500 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-sky-400/35 transition-all duration-300 hover:-translate-y-1 hover:bg-cyan-400"
       >
         🔥 Quero participar →
       </a>
@@ -1101,7 +1097,7 @@ function toggleFavorite(promptId: number) {
 
     <div className="max-w-2xl">
 
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-500">
+      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">
         Benefícios
       </p>
 
@@ -1127,9 +1123,9 @@ function toggleFavorite(promptId: number) {
 
       {/* BENEFÍCIO 1 */}
 
-      <div className="rounded-2xl border border-white/10 bg-[#0d1016] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-blue-500/40 hover:shadow-lg hover:shadow-blue-500/5">
+      <div className="rounded-2xl border border-white/10 bg-[#0d1016] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-sky-400/40 hover:shadow-lg hover:shadow-sky-400/15">
 
-        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/10 text-2xl">
+        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/30 text-2xl">
           ⚡
         </div>
 
@@ -1146,9 +1142,9 @@ function toggleFavorite(promptId: number) {
 
       {/* BENEFÍCIO 2 */}
 
-      <div className="rounded-2xl border border-white/10 bg-[#0d1016] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-blue-500/40 hover:shadow-lg hover:shadow-blue-500/5">
+      <div className="rounded-2xl border border-white/10 bg-[#0d1016] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-sky-400/40 hover:shadow-lg hover:shadow-sky-400/15">
 
-        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/10 text-2xl">
+        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/30 text-2xl">
           🔐
         </div>
 
@@ -1165,9 +1161,9 @@ function toggleFavorite(promptId: number) {
 
       {/* BENEFÍCIO 3 */}
 
-      <div className="rounded-2xl border border-white/10 bg-[#0d1016] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-blue-500/40 hover:shadow-lg hover:shadow-blue-500/5">
+      <div className="rounded-2xl border border-white/10 bg-[#0d1016] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-sky-400/40 hover:shadow-lg hover:shadow-sky-400/15">
 
-        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/10 text-2xl">
+        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/30 text-2xl">
           📱
         </div>
 
@@ -1184,9 +1180,9 @@ function toggleFavorite(promptId: number) {
 
       {/* BENEFÍCIO 4 */}
 
-      <div className="rounded-2xl border border-white/10 bg-[#0d1016] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-blue-500/40 hover:shadow-lg hover:shadow-blue-500/5">
+      <div className="rounded-2xl border border-white/10 bg-[#0d1016] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-sky-400/40 hover:shadow-lg hover:shadow-sky-400/15">
 
-        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/10 text-2xl">
+        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/30 text-2xl">
           💻
         </div>
 
@@ -1203,9 +1199,9 @@ function toggleFavorite(promptId: number) {
 
       {/* BENEFÍCIO 5 */}
 
-      <div className="rounded-2xl border border-white/10 bg-[#0d1016] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-blue-500/40 hover:shadow-lg hover:shadow-blue-500/5">
+      <div className="rounded-2xl border border-white/10 bg-[#0d1016] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-sky-400/40 hover:shadow-lg hover:shadow-sky-400/15">
 
-        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/10 text-2xl">
+        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/30 text-2xl">
           🔄
         </div>
 
@@ -1222,9 +1218,9 @@ function toggleFavorite(promptId: number) {
 
       {/* BENEFÍCIO 6 */}
 
-      <div className="rounded-2xl border border-white/10 bg-[#0d1016] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-blue-500/40 hover:shadow-lg hover:shadow-blue-500/5">
+      <div className="rounded-2xl border border-white/10 bg-[#0d1016] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-sky-400/40 hover:shadow-lg hover:shadow-sky-400/15">
 
-        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/10 text-2xl">
+        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/30 text-2xl">
           🛟
         </div>
 
@@ -1259,7 +1255,7 @@ function toggleFavorite(promptId: number) {
 
     <div className="max-w-2xl">
 
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-500">
+      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">
         Planos
       </p>
 
@@ -1319,22 +1315,22 @@ function toggleFavorite(promptId: number) {
         <div className="mt-8 space-y-4 text-sm text-gray-400">
 
           <div className="flex items-center gap-3">
-            <span className="text-blue-500">✓</span>
+            <span className="text-cyan-300">✓</span>
             Acesso às ferramentas disponíveis
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="text-blue-500">✓</span>
+            <span className="text-cyan-300">✓</span>
             Login individual
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="text-blue-500">✓</span>
+            <span className="text-cyan-300">✓</span>
             Acesso pelo celular e computador
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="text-blue-500">✓</span>
+            <span className="text-cyan-300">✓</span>
             Suporte e atualizações
           </div>
 
@@ -1347,7 +1343,7 @@ function toggleFavorite(promptId: number) {
           href="https://pay.ferramentasboss.com.br/5nvb2v?utm_source=site-prompts"
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-10 flex w-full items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] px-6 py-4 text-sm font-semibold text-white transition-all duration-300 hover:border-blue-500/50 hover:bg-blue-500/10"
+          className="mt-10 flex w-full items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] px-6 py-4 text-sm font-semibold text-white transition-all duration-300 hover:border-sky-400/50 hover:bg-cyan-400/10"
         >
           Escolher plano mensal →
         </a>
@@ -1358,7 +1354,7 @@ function toggleFavorite(promptId: number) {
 
       {/* PLANO ANUAL */}
 
-      <div className="relative overflow-hidden rounded-3xl border border-blue-500/40 bg-gradient-to-br from-blue-500/10 via-[#0d1016] to-[#0d1016] p-7 shadow-xl shadow-blue-500/10 md:p-8">
+      <div className="relative overflow-hidden rounded-3xl border border-sky-400/40 bg-gradient-to-br from-blue-500/10 via-[#0d1016] to-[#0d1016] p-7 shadow-xl shadow-sky-400/35 md:p-8">
 
 
         {/* BADGE */}
@@ -1368,7 +1364,7 @@ function toggleFavorite(promptId: number) {
         </div>
 
 
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-400">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-sky-300">
           Plano anual
         </p>
 
@@ -1403,27 +1399,27 @@ function toggleFavorite(promptId: number) {
         <div className="mt-8 space-y-4 text-sm text-gray-300">
 
           <div className="flex items-center gap-3">
-            <span className="text-blue-400">✓</span>
+            <span className="text-sky-300">✓</span>
             Acesso às ferramentas disponíveis
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="text-blue-400">✓</span>
+            <span className="text-sky-300">✓</span>
             Login individual
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="text-blue-400">✓</span>
+            <span className="text-sky-300">✓</span>
             Acesso pelo celular e computador
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="text-blue-400">✓</span>
+            <span className="text-sky-300">✓</span>
             Economia no plano anual
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="text-blue-400">✓</span>
+            <span className="text-sky-300">✓</span>
             Suporte e atualizações
           </div>
 
@@ -1436,7 +1432,7 @@ function toggleFavorite(promptId: number) {
           href="https://pay.ferramentasboss.com.br/sskkac?utm_source=site-prompts-anual"
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-10 flex w-full items-center justify-center rounded-xl bg-blue-600 px-6 py-4 text-sm font-semibold text-white shadow-lg shadow-blue-500/20 transition-all duration-300 hover:-translate-y-1 hover:bg-blue-500"
+          className="mt-10 flex w-full items-center justify-center rounded-xl bg-blue-500 px-6 py-4 text-sm font-semibold text-white shadow-lg shadow-sky-400/35 transition-all duration-300 hover:-translate-y-1 hover:bg-cyan-400"
         >
           🔥 Escolher plano anual
         </a>
@@ -1458,7 +1454,7 @@ function toggleFavorite(promptId: number) {
 
     <div className="max-w-2xl">
 
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-500">
+      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">
         Perguntas frequentes
       </p>
 
@@ -1483,13 +1479,13 @@ function toggleFavorite(promptId: number) {
 
       {/* PERGUNTA 1 */}
 
-      <details className="group rounded-2xl border border-white/10 bg-[#0d1016] p-5 transition-all duration-300 hover:border-blue-500/30">
+      <details className="group rounded-2xl border border-white/10 bg-[#0d1016] p-5 transition-all duration-300 hover:border-sky-400/50">
 
         <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-white">
 
           Funciona no celular?
 
-          <span className="text-xl text-blue-400 transition-transform duration-300 group-open:rotate-45">
+          <span className="text-xl text-sky-300 transition-transform duration-300 group-open:rotate-45">
             +
           </span>
 
@@ -1505,13 +1501,13 @@ function toggleFavorite(promptId: number) {
 
       {/* PERGUNTA 2 */}
 
-      <details className="group rounded-2xl border border-white/10 bg-[#0d1016] p-5 transition-all duration-300 hover:border-blue-500/30">
+      <details className="group rounded-2xl border border-white/10 bg-[#0d1016] p-5 transition-all duration-300 hover:border-sky-400/50">
 
         <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-white">
 
           Posso usar no computador?
 
-          <span className="text-xl text-blue-400 transition-transform duration-300 group-open:rotate-45">
+          <span className="text-xl text-sky-300 transition-transform duration-300 group-open:rotate-45">
             +
           </span>
 
@@ -1527,13 +1523,13 @@ function toggleFavorite(promptId: number) {
 
       {/* PERGUNTA 3 */}
 
-      <details className="group rounded-2xl border border-white/10 bg-[#0d1016] p-5 transition-all duration-300 hover:border-blue-500/30">
+      <details className="group rounded-2xl border border-white/10 bg-[#0d1016] p-5 transition-all duration-300 hover:border-sky-400/50">
 
         <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-white">
 
           Como recebo meu acesso?
 
-          <span className="text-xl text-blue-400 transition-transform duration-300 group-open:rotate-45">
+          <span className="text-xl text-sky-300 transition-transform duration-300 group-open:rotate-45">
             +
           </span>
 
@@ -1549,13 +1545,13 @@ function toggleFavorite(promptId: number) {
 
       {/* PERGUNTA 4 */}
 
-      <details className="group rounded-2xl border border-white/10 bg-[#0d1016] p-5 transition-all duration-300 hover:border-blue-500/30">
+      <details className="group rounded-2xl border border-white/10 bg-[#0d1016] p-5 transition-all duration-300 hover:border-sky-400/50">
 
         <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-white">
 
           As ferramentas podem receber atualizações?
 
-          <span className="text-xl text-blue-400 transition-transform duration-300 group-open:rotate-45">
+          <span className="text-xl text-sky-300 transition-transform duration-300 group-open:rotate-45">
             +
           </span>
 
@@ -1571,13 +1567,13 @@ function toggleFavorite(promptId: number) {
 
       {/* PERGUNTA 5 */}
 
-      <details className="group rounded-2xl border border-white/10 bg-[#0d1016] p-5 transition-all duration-300 hover:border-blue-500/30">
+      <details className="group rounded-2xl border border-white/10 bg-[#0d1016] p-5 transition-all duration-300 hover:border-sky-400/50">
 
         <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-white">
 
           Meu acesso é individual?
 
-          <span className="text-xl text-blue-400 transition-transform duration-300 group-open:rotate-45">
+          <span className="text-xl text-sky-300 transition-transform duration-300 group-open:rotate-45">
             +
           </span>
 
@@ -1593,13 +1589,13 @@ function toggleFavorite(promptId: number) {
 
       {/* PERGUNTA 6 */}
 
-      <details className="group rounded-2xl border border-white/10 bg-[#0d1016] p-5 transition-all duration-300 hover:border-blue-500/30">
+      <details className="group rounded-2xl border border-white/10 bg-[#0d1016] p-5 transition-all duration-300 hover:border-sky-400/50">
 
         <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-white">
 
           Ainda tenho dúvidas. Como posso pedir ajuda?
 
-          <span className="text-xl text-blue-400 transition-transform duration-300 group-open:rotate-45">
+          <span className="text-xl text-sky-300 transition-transform duration-300 group-open:rotate-45">
             +
           </span>
 
@@ -1617,7 +1613,7 @@ function toggleFavorite(promptId: number) {
 
     {/* CTA FINAL */}
 
-    <div className="mt-10 flex flex-col items-start justify-between gap-5 rounded-2xl border border-blue-500/20 bg-blue-500/[0.05] p-6 md:flex-row md:items-center">
+    <div className="mt-10 flex flex-col items-start justify-between gap-5 rounded-2xl border border-sky-400/35 bg-blue-500/[0.12] p-6 md:flex-row md:items-center">
 
       <div>
 
@@ -1637,7 +1633,7 @@ function toggleFavorite(promptId: number) {
       .getElementById("planos-hub")
       ?.scrollIntoView({ behavior: "smooth" })
   }
-  className="shrink-0 rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-blue-500"
+  className="shrink-0 rounded-xl bg-blue-500 px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-cyan-400"
 >
   Ver planos ↑
 </button>
@@ -1664,7 +1660,7 @@ function toggleFavorite(promptId: number) {
 
         <div className="flex items-center gap-3">
 
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 text-lg font-bold text-white shadow-lg shadow-blue-500/20">
+          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 text-lg font-bold text-white shadow-lg shadow-sky-400/35">
             N
           </div>
 
@@ -1673,7 +1669,7 @@ function toggleFavorite(promptId: number) {
               PROMPTS
             </h3>
 
-            <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.25em] text-blue-500">
+            <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.25em] text-cyan-300">
               KNIGHTS LAB
             </p>
           </div>
@@ -1696,7 +1692,7 @@ function toggleFavorite(promptId: number) {
               behavior: "smooth",
             })
           }
-          className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-blue-400 transition-colors hover:text-blue-300"
+          className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-sky-300 transition-colors hover:text-sky-200"
         >
           ↑ Voltar ao topo
         </button>
@@ -1821,78 +1817,55 @@ function toggleFavorite(promptId: number) {
 
     <section
       id="biblioteca"
-      className="mx-auto max-w-7xl px-6 pb-12 pt-16 lg:px-10 lg:pt-20"
+      className="mx-auto max-w-[1700px] px-4 pb-7 pt-8 md:px-6 lg:px-8 lg:pt-10"
     >
-      <div className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-2xl shadow-black/20 md:p-8">
-
-        <div className="flex flex-col gap-8">
-
-          {/* HERO */}
-
-          <div>
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-blue-500">
-              KNIGHTS LAB
-            </p>
-
-            <h2 className="max-w-4xl text-4xl font-bold leading-tight tracking-tight md:text-6xl lg:text-7xl">
-              Seu arsenal de prompts
-              <span className="block text-gray-500">
-                para TikTok Shop.
-              </span>
-            </h2>
-
-            <p className="mt-6 max-w-2xl text-base leading-7 text-gray-400 md:text-lg">
-              Prompts prontos para criar conteúdos que chamam atenção, aumentam sua produtividade e ajudam você a vender mais.
-            </p>
-          </div>
-
-          {/* SEARCH */}
-
-          <div className="flex w-full items-center rounded-2xl border border-white/10 bg-[#0d1016] px-5 py-1 shadow-lg shadow-black/20 transition-all duration-300 focus-within:border-blue-500/50 focus-within:bg-[#10141c] focus-within:shadow-blue-500/10">
-
-            <span className="mr-3 text-lg text-gray-500">
-              🔎
-            </span>
-
-            <input
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Buscar prompts..."
-              className="w-full bg-transparent py-4 text-sm text-white outline-none placeholder:text-gray-600"
-            />
-
-          </div>
-
-          {/* FILTERS */}
-
-          <div className="flex flex-col gap-4 border-t border-white/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
-
-            <div className="flex items-center gap-3">
-
-              <span className="text-xs font-medium uppercase tracking-wider text-gray-500">
-                Tipo
-              </span>
-
-              <select
-                value={filter}
-                onChange={(e) => setFilter(e.target.value)}
-                className="appearance-none rounded-xl border border-white/10 bg-[#0d1016] px-5 py-3 pr-10 text-sm font-medium text-gray-300 shadow-lg shadow-black/20 outline-none transition-all duration-300 hover:border-blue-500/30 hover:bg-[#10141c] focus:border-blue-500/50 focus:bg-[#10141c] focus:ring-2 focus:ring-blue-500/10"
-              >
-                <option value="Todos">Todos</option>
-                <option value="Vídeos">Vídeos</option>
-                <option value="Imagens">Imagens</option>
-              </select>
-
-            </div>
-
-            <span className="text-xs text-gray-600">
-              Use a busca e os filtros para encontrar os prompts ideais
-            </span>
-
-          </div>
-
+      <div className="flex flex-col gap-5 rounded-2xl border border-[#1D4FA8] bg-[radial-gradient(circle_at_80%_0%,rgba(22,119,255,0.32),transparent_38%),#0B2050] p-5 md:flex-row md:items-end md:justify-between md:p-7">
+        <div>
+          <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-sky-300">KNIGHTS LAB / PROMPTS</p>
+          <h2 className="text-3xl font-bold tracking-tight text-white md:text-4xl">Sua biblioteca de <span className="text-sky-300">prompts</span></h2>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400">Encontre referências, copie prompts e organize suas criações em um só lugar.</p>
         </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <select
+            value={filter}
+            onChange={(e) => setFilter(e.target.value)}
+            className="rounded-lg border border-[#2456A6] bg-[#0B2050] px-3 py-2.5 text-xs font-medium text-slate-300 outline-none focus:border-sky-400"
+          >
+            <option value="Todos">Todos os formatos</option>
+            <option value="Vídeos">Vídeos</option>
+            <option value="Imagens">Imagens</option>
+          </select>
+          <button
+            onClick={() => { setSearch(""); setFilter("Todos"); setSelectedAI("Todas"); setSelectedCategory("Todas"); setShowFavorites(false); }}
+            className="rounded-lg border border-[#2456A6] px-3 py-2.5 text-xs text-slate-400 transition hover:border-sky-400/50 hover:text-sky-200"
+          >
+            Limpar filtros
+          </button>
+        </div>
+      </div>
+    </section>
 
+    {/* DESTAQUES DA BIBLIOTECA */}
+    <section className="mx-auto max-w-[1700px] px-4 pb-8 md:px-6 lg:px-8">
+      <div className="mb-3 flex items-center justify-between">
+        <div>
+          <h3 className="text-sm font-semibold text-white">Explore em destaque</h3>
+          <p className="mt-1 text-xs text-slate-500">Acesso rápido a alguns prompts da biblioteca</p>
+        </div>
+        <span className="text-[10px] font-medium uppercase tracking-wider text-sky-300">KNIGHTS LAB</span>
+      </div>
+      <div className="flex gap-3 overflow-x-auto pb-2">
+        {prompts.slice(0, 10).map((prompt) => (
+          <button
+            key={`featured-${prompt.id}`}
+            onClick={() => { setSearch(prompt.title); setShowFavorites(false); }}
+            className="group relative h-32 w-28 shrink-0 overflow-hidden rounded-xl border border-[#2868D7] bg-[#122B59] text-left transition hover:-translate-y-1 hover:border-sky-400/70 sm:h-36 sm:w-32"
+          >
+            {prompt.image_url ? <img src={prompt.image_url} alt="" className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" /> : prompt.video_url ? <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-blue-900 to-slate-900 text-2xl text-sky-200">▶</div> : <div className="absolute inset-0 bg-gradient-to-br from-blue-900 to-slate-900" />}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-transparent" />
+            <span className="absolute inset-x-2 bottom-2 line-clamp-2 text-[10px] font-semibold leading-4 text-white">{prompt.title}</span>
+          </button>
+        ))}
       </div>
     </section>
 
@@ -1900,10 +1873,10 @@ function toggleFavorite(promptId: number) {
 
     <section
       id="categorias"
-      className="mx-auto max-w-7xl px-6 pb-16 lg:px-10 lg:pt-8"
+      className="mx-auto max-w-[1700px] px-4 pb-7 md:px-6 lg:px-8"
     >
 
-      <div className="mb-4 flex items-center gap-3">
+      <div className="mb-3 flex items-center gap-3">
 
         <div className="h-px w-8 bg-blue-500/50" />
 
@@ -1913,7 +1886,7 @@ function toggleFavorite(promptId: number) {
 
       </div>
 
-      <div className="flex flex-wrap gap-2.5">
+      <div className="flex gap-2 overflow-x-auto pb-2">
 
   {categoryOptions.map((category) => {
     const categoryCount =
@@ -1930,10 +1903,10 @@ function toggleFavorite(promptId: number) {
         key={category}
         onClick={() => setSelectedCategory(category)}
         aria-pressed={selecionada}
-        className={`flex items-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-medium transition-all duration-300 ${
+        className={`flex shrink-0 items-center gap-2 rounded-xl border px-3 py-2 text-xs font-medium transition-all duration-300 ${
           selecionada
-            ? "border-blue-500/60 bg-blue-500/15 text-blue-400 shadow-lg shadow-blue-500/20"
-            : "border-white/10 bg-white/[0.02] text-gray-400 hover:-translate-y-0.5 hover:border-blue-500/40 hover:bg-blue-500/10 hover:text-blue-400"
+            ? "border-sky-400/60 bg-blue-500/25 text-sky-300 shadow-lg shadow-sky-400/35"
+            : "border-white/10 bg-white/[0.02] text-gray-400 hover:-translate-y-0.5 hover:border-sky-400/40 hover:bg-cyan-400/10 hover:text-sky-300"
         }`}
       >
         <span>
@@ -1943,7 +1916,7 @@ function toggleFavorite(promptId: number) {
         <span
           className={`rounded-lg px-2 py-1 text-[10px] font-semibold ${
             selecionada
-              ? "bg-blue-500/20 text-blue-300"
+              ? "bg-blue-500/30 text-sky-200"
               : "bg-white/5 text-gray-500"
           }`}
         >
@@ -1962,7 +1935,7 @@ function toggleFavorite(promptId: number) {
     setSelectedCategory("Todas");
     setShowFavorites(false);
   }}
-  className="mt-4 rounded-xl border border-white/10 bg-white/[0.02] px-4 py-2.5 text-xs font-medium text-gray-400 transition-all duration-300 hover:border-blue-500/40 hover:bg-blue-500/10 hover:text-blue-400"
+  className="mt-4 rounded-xl border border-white/10 bg-white/[0.02] px-4 py-2.5 text-xs font-medium text-gray-400 transition-all duration-300 hover:border-sky-400/40 hover:bg-cyan-400/10 hover:text-sky-300"
 >
   Limpar filtros
 </button>
@@ -1970,18 +1943,18 @@ function toggleFavorite(promptId: number) {
   </>
 )}
 {activePage !== "recentes" && activePage !== "hub-boss" && (
-  <section className="mx-auto max-w-7xl px-6 pb-20 pt-10 lg:px-10 lg:pt-12">
+  <section className="mx-auto max-w-[1700px] px-4 pb-24 pt-5 md:px-6 lg:px-8">
 
-  <div className="mb-8 flex items-end justify-between border-b border-white/10 pb-5">
+  <div className="mb-5 flex items-end justify-between border-b border-[#1D4FA8] pb-4">
 
     <div>
 
-      <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-blue-500">
+      <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">
         Biblioteca
       </p>
 
       <h3 className="text-2xl font-semibold tracking-tight md:text-3xl">
-        Explore os prompts
+        {showFavorites ? "Seus favoritos" : "Todos os prompts"}
       </h3>
 
       <p className="mt-2 text-sm text-gray-500">
@@ -2003,7 +1976,7 @@ function toggleFavorite(promptId: number) {
 
   <div
   id="lista-prompts"
-  className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4"
+  className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 min-[1700px]:grid-cols-5"
 >
 
 
@@ -2011,11 +1984,11 @@ function toggleFavorite(promptId: number) {
 
       <article
         key={prompt.id}
-        className="group relative overflow-hidden rounded-2xl border border-white/10 bg-transparent shadow-lg shadow-black/20 transition-all duration-300 hover:-translate-y-1.5 hover:border-blue-500/50 hover:shadow-2xl hover:shadow-blue-500/10"
+        className="group relative overflow-hidden rounded-2xl border border-white/10 bg-transparent shadow-lg shadow-black/20 transition-all duration-300 hover:-translate-y-1.5 hover:border-sky-400/50 hover:shadow-2xl hover:shadow-sky-400/35"
       >
         {/* MÍDIA 9:16 + CONTEÚDO PRESO AO CARD */}
 
-        <div className="relative aspect-[9/16] w-full overflow-hidden rounded-2xl bg-gradient-to-br from-blue-950/40 via-[#10131a] to-[#07090d]">
+        <div className="relative aspect-[9/16] w-full overflow-hidden rounded-2xl bg-gradient-to-br from-blue-900/40 via-[#10131a] to-[#07090d]">
 
           {prompt.video_url ? (
             <LazyVideo
@@ -2029,8 +2002,8 @@ function toggleFavorite(promptId: number) {
               className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"
             />
           ) : (
-            <div className="absolute inset-0 flex h-full w-full items-center justify-center bg-gradient-to-br from-blue-950 via-[#101827] to-black">
-              <span className="text-4xl font-bold text-blue-400">
+            <div className="absolute inset-0 flex h-full w-full items-center justify-center bg-gradient-to-br from-blue-900 via-[#0E1C35] to-black">
+              <span className="text-4xl font-bold text-sky-300">
                 {prompt.title.charAt(0).toUpperCase()}
               </span>
             </div>
@@ -2041,7 +2014,7 @@ function toggleFavorite(promptId: number) {
 
           {/* TIPO — fica SOMENTE em cima */}
           <div className="absolute left-3 top-3 z-20 flex items-center gap-2">
-            <span className="rounded-lg border border-blue-500/20 bg-black/70 px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-blue-400 backdrop-blur">
+            <span className="rounded-lg border border-sky-400/35 bg-black/70 px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-sky-300 backdrop-blur">
               {prompt.type}
             </span>
             <span className="rounded-lg border border-white/10 bg-black/70 px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-white/80 backdrop-blur">
@@ -2075,7 +2048,7 @@ function toggleFavorite(promptId: number) {
             </p>
 
             {/* RODAPÉ */}
-            <div className="mt-4 flex items-center justify-between">
+            <div className="mt-3 flex items-center justify-between">
 
               <span className="text-xs font-medium text-white/70 drop-shadow-lg">
                 {index + 1}
@@ -2086,10 +2059,10 @@ function toggleFavorite(promptId: number) {
                 className={`rounded-xl border border-white/10 px-4 py-2.5 text-xs font-semibold text-white shadow-lg backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 ${
                   copiedId === prompt.id
                     ? "bg-green-500/75 shadow-green-500/20"
-                    : "bg-blue-600/65 shadow-blue-500/20 hover:bg-blue-500/80 hover:shadow-blue-500/30"
+                    : "bg-blue-600 shadow-sky-400/35 hover:bg-cyan-300 hover:shadow-sky-400/30"
                 }`}
               >
-                {copiedId === prompt.id ? "✓ Copiado!" : "Copy Prompt"}
+                {copiedId === prompt.id ? "✓ Copiado!" : "Copiar"}
               </button>
 
             </div>
@@ -2106,7 +2079,7 @@ function toggleFavorite(promptId: number) {
 
   <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-white/10 bg-white/[0.02] px-6 py-20 text-center">
 
-    <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-500/10 text-2xl">
+    <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-500/30 text-2xl">
       🔎
     </div>
 
@@ -2146,7 +2119,7 @@ function toggleFavorite(promptId: number) {
   });
 }, 100);
     }}
-    className="flex flex-col items-center gap-1 px-3 py-1 text-[10px] text-gray-400 transition hover:text-blue-400"
+    className="flex flex-col items-center gap-1 px-3 py-1 text-[10px] text-gray-400 transition hover:text-sky-300"
   >
     <span className="text-xl">⌂</span>
     Início
@@ -2169,7 +2142,7 @@ function toggleFavorite(promptId: number) {
   }, 100);
 }}
 
-    className="flex flex-col items-center gap-1 px-3 py-1 text-[10px] text-gray-400 transition hover:text-blue-400"
+    className="flex flex-col items-center gap-1 px-3 py-1 text-[10px] text-gray-400 transition hover:text-sky-300"
   >
     <span className="text-xl">⌕</span>
     Explorar
@@ -2192,7 +2165,7 @@ function toggleFavorite(promptId: number) {
         });
       }, 100);
     }}
-    className="flex flex-col items-center gap-1 px-3 py-1 text-[10px] text-gray-400 transition hover:text-blue-400"
+    className="flex flex-col items-center gap-1 px-3 py-1 text-[10px] text-gray-400 transition hover:text-sky-300"
   >
     <span className="text-xl">
       {showFavorites ? "♥" : "♡"}
@@ -2216,7 +2189,7 @@ setTimeout(() => {
   });
 }, 100);
     }}
-    className="flex flex-col items-center gap-1 px-3 py-1 text-[10px] text-gray-400 transition hover:text-blue-400"
+    className="flex flex-col items-center gap-1 px-3 py-1 text-[10px] text-gray-400 transition hover:text-sky-300"
   >
     <span className="text-xl">◷</span>
     Recentes
