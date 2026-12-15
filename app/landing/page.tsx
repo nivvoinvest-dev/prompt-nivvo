@@ -29,7 +29,7 @@ export default function LandingPage() {
           t.src=v;s=b.getElementsByTagName(e)[0];
           s.parentNode.insertBefore(t,s)}(window, document,'script',
           'https://connect.facebook.net/en_US/fbevents.js');
-          fbq('init', '551782974453530');
+          fbq('init', '1520452096663008');
           fbq('track', 'PageView');
         `}
       </Script>
