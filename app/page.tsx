@@ -598,7 +598,7 @@ function toggleFavorite(promptId: number) {
 
       <div
   id="lista-prompts"
-  className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3"
+  className="grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-3"
 >
 
 
@@ -674,11 +674,11 @@ function toggleFavorite(promptId: number) {
 
       <div className="absolute inset-x-0 bottom-0 z-10 p-4 pt-24">
 
-        <h4 className="line-clamp-2 text-base font-semibold leading-6 tracking-tight text-white drop-shadow-lg">
+        <h4 className="line-clamp-2 text-xs font-semibold leading-4 tracking-tight text-white drop-shadow-lg sm:text-sm sm:leading-5 md:text-base md:leading-6">
           {prompt.title}
         </h4>
 
-        <p className="mt-2 line-clamp-3 text-sm leading-6 text-gray-300 drop-shadow-lg">
+        <p className="mt-1 line-clamp-2 text-[10px] leading-4 text-gray-300 drop-shadow-lg sm:mt-2 sm:line-clamp-3 sm:text-xs sm:leading-5 md:text-sm md:leading-6">
           {prompt.description}
         </p>
 
@@ -686,7 +686,7 @@ function toggleFavorite(promptId: number) {
 
           <button
             onClick={() => copyPrompt(prompt)}
-            className={`rounded-xl border border-white/10 px-4 py-2.5 text-xs font-semibold text-white shadow-lg backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 ${
+            className={`rounded-lg border border-white/10 px-2.5 py-2 text-[10px] font-semibold text-white shadow-lg backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 sm:rounded-xl sm:px-4 sm:py-2.5 sm:text-xs ${
               copiedId === prompt.id
                 ? "bg-green-500/75 shadow-green-500/20"
                 : "bg-blue-600 shadow-sky-400/35 hover:bg-cyan-300 hover:shadow-sky-400/30"
@@ -1976,7 +1976,7 @@ function toggleFavorite(promptId: number) {
 
   <div
   id="lista-prompts"
-  className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 min-[1700px]:grid-cols-5"
+  className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3 2xl:grid-cols-4 min-[1700px]:grid-cols-5"
 >
 
 
@@ -1988,7 +1988,7 @@ function toggleFavorite(promptId: number) {
       >
         {/* MÍDIA 9:16 + CONTEÚDO PRESO AO CARD */}
 
-        <div className="relative aspect-[9/16] w-full overflow-hidden rounded-2xl bg-gradient-to-br from-blue-900/40 via-[#10131a] to-[#07090d]">
+        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-gradient-to-br from-blue-900/40 via-[#10131a] to-[#07090d] md:aspect-[9/16]">
 
           {prompt.video_url ? (
             <LazyVideo
@@ -2035,20 +2035,20 @@ function toggleFavorite(promptId: number) {
           </button>
 
           {/* CONTEÚDO — FIXO DENTRO DO PRÓPRIO CARD */}
-          <div className="absolute inset-x-0 bottom-0 z-10 p-5 pt-28">
+          <div className="absolute inset-x-0 bottom-0 z-10 p-2.5 pt-16 sm:p-4 sm:pt-20 md:p-5 md:pt-28">
 
             {/* NOME DO PROMPT */}
-            <h4 className="line-clamp-2 text-base font-semibold leading-6 tracking-tight text-white drop-shadow-lg">
+            <h4 className="line-clamp-2 text-xs font-semibold leading-4 tracking-tight text-white drop-shadow-lg sm:text-sm sm:leading-5 md:text-base md:leading-6">
               {prompt.title}
             </h4>
 
             {/* DESCRIÇÃO */}
-            <p className="mt-2 line-clamp-3 text-sm leading-6 text-gray-300 drop-shadow-lg">
+            <p className="mt-1 line-clamp-2 text-[10px] leading-4 text-gray-300 drop-shadow-lg sm:mt-2 sm:line-clamp-3 sm:text-xs sm:leading-5 md:text-sm md:leading-6">
               {prompt.description}
             </p>
 
             {/* RODAPÉ */}
-            <div className="mt-3 flex items-center justify-between">
+            <div className="mt-2 flex items-center justify-between sm:mt-3">
 
               <span className="text-xs font-medium text-white/70 drop-shadow-lg">
                 {index + 1}
@@ -2056,7 +2056,7 @@ function toggleFavorite(promptId: number) {
 
               <button
                 onClick={() => copyPrompt(prompt)}
-                className={`rounded-xl border border-white/10 px-4 py-2.5 text-xs font-semibold text-white shadow-lg backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 ${
+                className={`rounded-lg border border-white/10 px-2.5 py-2 text-[10px] font-semibold text-white shadow-lg backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 sm:rounded-xl sm:px-4 sm:py-2.5 sm:text-xs ${
                   copiedId === prompt.id
                     ? "bg-green-500/75 shadow-green-500/20"
                     : "bg-blue-600 shadow-sky-400/35 hover:bg-cyan-300 hover:shadow-sky-400/30"
